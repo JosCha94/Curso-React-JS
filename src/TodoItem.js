@@ -1,9 +1,10 @@
-function TodoItem() {
+import './estilos.css'
+function TodoItem(props) {
   return (
-    <li>
-      <span>V</span>
-      <label>Nombre de la tarea</label>
-      <span>X</span>
+    <li className="TodoItem">
+      <span className={`TodoChk ${props.completed && 'TodoChk--active'}`}>V</span>
+      <label className={`TodoText ${props.completed && 'TodoText--underline'}`}>{props.text}</label>
+      <span className="TodoClose TodoClose--deleted">X</span>
     </li>
   );
 }

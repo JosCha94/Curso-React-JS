@@ -1,6 +1,8 @@
-function TodoCounter() {
+import './App.css';
+function TodoCounter({ completadas, total }) {
   return (
-    <h1>Has completado 2 de 3 tareas</h1>
+    <h1 className='TodoCounter'>
+      Has completado <b>{completadas}</b> de <b>{total}</b> tareas</h1>
   );
 }
 

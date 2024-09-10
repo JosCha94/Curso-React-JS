@@ -1,0 +1,30 @@
+.TodoChk,
+.TodoClose {
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 48px;
+  width: 48px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.TodoChk--active {
+  color: #97ca3f;
+}
+.TodoText--underline {
+  text-decoration: line-through;
+}
+
+.TodoClose {
+  color: #e64980;
+}
+
+.TodoItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 48px 24px 48px;
+  border-bottom: 1px solid #0e9ae0;
+}
