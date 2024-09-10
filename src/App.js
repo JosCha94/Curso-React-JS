@@ -27,6 +27,24 @@ function App() {
       return todo.text.toLowerCase().includes
         (searchValue.toLowerCase())
     });
+  // actualizar todo a completado
+  const completeTodo = (text) => {
+    const newTodos = [...todos];
+    const todoIndex = newTodos.findIndex(
+      (todo) => todo.text === text);
+    newTodos[todoIndex].completed = true;
+    setTodos(newTodos);
+  };
+  // actualizar todo a completado
+  // borrar todo a completado
+  const deleteTodo = (text) => {
+    const newTodos = [...todos];
+    const todoIndex = newTodos.findIndex(
+      (todo) => todo.text === text);
+    newTodos.splice(todoIndex, 1);
+    setTodos(newTodos);
+  };
+  // borrar todo a completado
   return (
     <React.Fragment>
       <TodoCounter
@@ -40,7 +58,10 @@ function App() {
           <TodoItem
             key={todo.text}
             text={todo.text}
-            completed={todo.completed} />
+            completed={todo.completed}
+            onComplete={() => completeTodo(todo.text)}
+            onDelete={() =>
+              deleteTodo(todo.text)} />
         ))}
       </TodoList>
       <TodoButton />

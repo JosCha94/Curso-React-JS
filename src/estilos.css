@@ -17,7 +17,7 @@
   text-decoration: line-through;
 }
 
-.TodoClose {
+.TodoClose:hover {
   color: #e64980;
 }
 
