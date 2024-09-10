@@ -13,13 +13,34 @@ const defaultTodos = [
   { text: 'Cortar cebolla2', completed: true },
 ];
 function App() {
+  const [todos, setTodos] = React.useState(defaultTodos);
+  // registrar y mostrar palabra a buscar
+  const [searchValue, setSearchValue] = React.useState('');
+  // end registrar y mostrar palabra a buscar
+  // contar todos
+  const todoTrue = todos.filter(todo => todo.completed === true).length;
+  const totalTodos = todos.length;
+  // end contar todos
+
+  const searchedTodos = todos.filter
+    ((todo) => {
+      return todo.text.toLowerCase().includes
+        (searchValue.toLowerCase())
+    });
   return (
     <React.Fragment>
-      <TodoCounter completadas={15} total={30} />
-      <TodoSearch />
+      <TodoCounter
+        completadas={todoTrue}
+        total={totalTodos} />
+      <TodoSearch
+        searchValue={searchValue}
+        setSearchValue={setSearchValue} />
       <TodoList >
-        {defaultTodos.map(todo => (
-          <TodoItem key={todo.text} text={todo.text} completed={todo.completed} />
+        {searchedTodos.map(todo => (
+          <TodoItem
+            key={todo.text}
+            text={todo.text}
+            completed={todo.completed} />
         ))}
       </TodoList>
       <TodoButton />

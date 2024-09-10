@@ -7,7 +7,10 @@ function TodoButton() {
       color: 'black',
       border: '1px solid #000',
       borderRadius: '5px',
-    }}>Crear ToDo</button>
+    }}
+      onClick={() => {
+        alert('Crear ToDo');
+      }}>Crear ToDo</button>
   );
 }
 
