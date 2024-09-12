@@ -1,5 +1,4 @@
-.TodoChk,
-.TodoClose {
+.IconTodo {
   cursor: pointer;
   display: flex;
   justify-content: center;
@@ -9,16 +8,27 @@
   font-size: 24px;
   font-weight: bold;
 }
+.IconTodo-check {
+  color: #0e9ae0;
+}
 
-.TodoChk--active {
+.IconTodo--active {
   color: #97ca3f;
 }
 .TodoText--underline {
   text-decoration: line-through;
 }
 
-.TodoClose:hover {
+.IconTodo-delete {
   color: #e64980;
+}
+.IconTodo-delete:hover {
+  color: red;
+}
+
+.Icon-svg {
+  width: 24px;
+  height: 24px;
 }
 
 .TodoItem {
@@ -27,4 +37,12 @@
   align-items: center;
   padding: 24px 48px 24px 48px;
   border-bottom: 1px solid #0e9ae0;
+}
+
+.IconTodo-delete:hover .Icon-svg {
+  fill: red;
+}
+
+.IconTodo-check:hover .Icon-svg {
+  fill: green;
 }

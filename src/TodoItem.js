@@ -1,15 +1,20 @@
 import './estilos.css'
+import { CompleteIcon } from "./CompleteIcon";
+import { DeleteIcon } from "./DeleteIcon";
+
 function TodoItem(props) {
   return (
     <li className="TodoItem">
-      <span
-        className={`TodoChk ${props.completed && 'TodoChk--active'}`}
-        onClick={props.onComplete}>V</span>
+      <CompleteIcon
+        completed={props.completed}
+        onComplete={props.onComplete} />
+
       <label
         className={`TodoText ${props.completed && 'TodoText--underline'}`}>{props.text}</label>
-      <span
-        className="TodoClose TodoClose--deleted"
-        onClick={props.onDelete}>X</span>
+
+      <DeleteIcon
+        onDelete={props.onDelete}
+      />
     </li>
   );
 }

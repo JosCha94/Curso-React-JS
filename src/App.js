@@ -6,14 +6,30 @@ import { TodoList } from './TodoList';
 import { TodoItem } from './TodoItem';
 import { TodoButton } from './TodoButton';
 
-const defaultTodos = [
-  { text: 'Cortar cebolla', completed: true },
-  { text: 'Tomar el curso de intro a React', completed: false },
-  { text: 'Llorar con la llorona', completed: false },
-  { text: 'Cortar cebolla2', completed: true },
-];
+// const defaultTodos = [
+//   { text: 'Cortar cebolla', completed: true },
+//   { text: 'Tomar el curso de intro a React', completed: false },
+//   { text: 'Llorar con la llorona', completed: false },
+//   { text: 'Cortar cebolla2', completed: true },
+// ];
+
+// localStorage.setItem('TODOS_V1', JSON.stringify(defaultTodos));
+// localStorage.removeItem('TODOS_V1');
+
 function App() {
-  const [todos, setTodos] = React.useState(defaultTodos);
+  const localStorageTodos = localStorage.getItem('TODOS_V1');
+  let storageTodos;
+  if (localStorageTodos) {
+    storageTodos = JSON.parse(localStorageTodos);
+  }
+  else {
+    localStorage.setItem('TODOS_V1', JSON.stringify([]));
+    storageTodos = [];
+  }
+
+
+
+  const [todos, setTodos] = React.useState(storageTodos);
   // registrar y mostrar palabra a buscar
   const [searchValue, setSearchValue] = React.useState('');
   // end registrar y mostrar palabra a buscar
@@ -27,13 +43,24 @@ function App() {
       return todo.text.toLowerCase().includes
         (searchValue.toLowerCase())
     });
+
+  const saveTodos = (newTodos) => {
+    const stringTodos = JSON.stringify(newTodos);
+    localStorage.setItem('TODOS_V1', stringTodos);
+    setTodos(newTodos);
+  }
+
   // actualizar todo a completado
   const completeTodo = (text) => {
     const newTodos = [...todos];
     const todoIndex = newTodos.findIndex(
       (todo) => todo.text === text);
-    newTodos[todoIndex].completed = true;
-    setTodos(newTodos);
+    if (newTodos[todoIndex].completed === true) {
+      newTodos[todoIndex].completed = false;
+    } else {
+      newTodos[todoIndex].completed = true;
+    }
+    saveTodos(newTodos);
   };
   // actualizar todo a completado
   // borrar todo a completado
@@ -42,7 +69,7 @@ function App() {
     const todoIndex = newTodos.findIndex(
       (todo) => todo.text === text);
     newTodos.splice(todoIndex, 1);
-    setTodos(newTodos);
+    saveTodos(newTodos);
   };
   // borrar todo a completado
   return (
