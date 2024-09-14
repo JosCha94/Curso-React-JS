@@ -16,20 +16,42 @@ import { TodoButton } from './TodoButton';
 // localStorage.setItem('TODOS_V1', JSON.stringify(defaultTodos));
 // localStorage.removeItem('TODOS_V1');
 
+function useLocalStorage(itemName, initialValue) {
+  const localStorageItem = localStorage.getItem(itemName);
+  let storageItem;
+  if (localStorageItem) {
+    storageItem = JSON.parse(localStorageItem);
+  } else {
+    localStorage.setItem(itemName, JSON.stringify(initialValue));
+    storageItem = initialValue;
+  }
+
+  const [item, setItem] = React.useState(storageItem);
+
+  const saveItem = (newItem) => {
+    const stringTodos = JSON.stringify(newItem);
+    localStorage.setItem(itemName, stringTodos);
+    setItem(newItem);
+  };
+
+  return [item, saveItem];
+}
+
+
 function App() {
-  const localStorageTodos = localStorage.getItem('TODOS_V1');
-  let storageTodos;
-  if (localStorageTodos) {
-    storageTodos = JSON.parse(localStorageTodos);
-  }
-  else {
-    localStorage.setItem('TODOS_V1', JSON.stringify([]));
-    storageTodos = [];
-  }
+  // const localStorageTodos = localStorage.getItem('TODOS_V1');
+  // let storageTodos;
+  // if (localStorageTodos) {
+  //   storageTodos = JSON.parse(localStorageTodos);
+  // }
+  // else {
+  //   localStorage.setItem('TODOS_V1', JSON.stringify([]));
+  //   storageTodos = [];
+  // }
 
 
 
-  const [todos, setTodos] = React.useState(storageTodos);
+  const [todos, saveTodos] = useLocalStorage('TODOS_V1', []);
   // registrar y mostrar palabra a buscar
   const [searchValue, setSearchValue] = React.useState('');
   // end registrar y mostrar palabra a buscar
@@ -44,11 +66,11 @@ function App() {
         (searchValue.toLowerCase())
     });
 
-  const saveTodos = (newTodos) => {
-    const stringTodos = JSON.stringify(newTodos);
-    localStorage.setItem('TODOS_V1', stringTodos);
-    setTodos(newTodos);
-  }
+  // const saveTodos = (newTodos) => {
+  //   const stringTodos = JSON.stringify(newTodos);
+  //   localStorage.setItem('TODOS_V1', stringTodos);
+  //   setTodos(newTodos);
+  // }
 
   // actualizar todo a completado
   const completeTodo = (text) => {
