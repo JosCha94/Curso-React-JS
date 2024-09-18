@@ -1,4 +1,4 @@
-import './App.css';
+import './TodoCounter.css';
 function TodoCounter({ completadas, total }) {
   return (
     <h1 className='TodoCounter'>
