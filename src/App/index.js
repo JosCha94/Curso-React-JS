@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { useLocalStorage } from './useLocalStorage.js';
 import { AppUI } from './AppUI.js';
@@ -13,65 +12,46 @@ import { AppUI } from './AppUI.js';
 // localStorage.setItem('TODOS_V1', JSON.stringify(defaultTodos));
 // localStorage.removeItem('TODOS_V1');
 
-
 function App() {
-  // const localStorageTodos = localStorage.getItem('TODOS_V1');
-  // let storageTodos;
-  // if (localStorageTodos) {
-  //   storageTodos = JSON.parse(localStorageTodos);
-  // }
-  // else {
-  //   localStorage.setItem('TODOS_V1', JSON.stringify([]));
-  //   storageTodos = [];
-  // }
+  // Uso del hook useLocalStorage
+  const {
+    item: todos,
+    saveItem: saveTodos,
+    loading,
+    error
+  } = useLocalStorage('TODOS_V1', []);
 
-
-
-  const [todos, saveTodos] = useLocalStorage('TODOS_V1', []);
-  // registrar y mostrar palabra a buscar
+  // Registrar y mostrar palabra a buscar
   const [searchValue, setSearchValue] = React.useState('');
-  // end registrar y mostrar palabra a buscar
-  // contar todos
-  const todoTrue = todos.filter(todo => todo.completed === true).length;
+
+  // Contar todos los todos y los completados
+  const todoTrue = todos.filter(todo => todo.completed).length;
   const totalTodos = todos.length;
-  // end contar todos
 
-  const searchedTodos = todos.filter
-    ((todo) => {
-      return todo.text.toLowerCase().includes
-        (searchValue.toLowerCase())
-    });
+  // Filtrar todos según el valor de búsqueda
+  const searchedTodos = todos.filter(todo =>
+    todo.text.toLowerCase().includes(searchValue.toLowerCase())
+  );
 
-  // const saveTodos = (newTodos) => {
-  //   const stringTodos = JSON.stringify(newTodos);
-  //   localStorage.setItem('TODOS_V1', stringTodos);
-  //   setTodos(newTodos);
-  // }
-
-  // actualizar todo a completado
+  // Actualizar un todo a completado/incompleto
   const completeTodo = (text) => {
     const newTodos = [...todos];
-    const todoIndex = newTodos.findIndex(
-      (todo) => todo.text === text);
-    if (newTodos[todoIndex].completed === true) {
-      newTodos[todoIndex].completed = false;
-    } else {
-      newTodos[todoIndex].completed = true;
-    }
+    const todoIndex = newTodos.findIndex(todo => todo.text === text);
+    newTodos[todoIndex].completed = !newTodos[todoIndex].completed;
     saveTodos(newTodos);
   };
-  // actualizar todo a completado
-  // borrar todo a completado
+
+  // Borrar un todo
   const deleteTodo = (text) => {
-    const newTodos = [...todos];
-    const todoIndex = newTodos.findIndex(
-      (todo) => todo.text === text);
-    newTodos.splice(todoIndex, 1);
+    const newTodos = todos.filter(todo => todo.text !== text);
     saveTodos(newTodos);
   };
-  // borrar todo a completado
+
+  // Renderizar el componente AppUI con las propiedades necesarias
   return (
     <AppUI
+      loading={loading}
+      error={error}
       totalTodos={totalTodos}
       todoTrue={todoTrue}
       searchValue={searchValue}
@@ -80,7 +60,7 @@ function App() {
       completeTodo={completeTodo}
       deleteTodo={deleteTodo}
     />
-  )
+  );
 }
 
 export default App;

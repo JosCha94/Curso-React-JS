@@ -6,6 +6,8 @@ import { TodoItem } from '../TodoItem';
 import { TodoButton } from '../TodoButton';
 
 function AppUI({
+  loading,
+  error,
   totalTodos,
   todoTrue,
   searchValue,
@@ -23,6 +25,9 @@ function AppUI({
         searchValue={searchValue}
         setSearchValue={setSearchValue} />
       <TodoList >
+        {loading && <p>Cargando...</p>}
+        {error && <p>Ocurrio un error</p>}
+        {!loading && searchedTodos.length === 0 && <p>No hay tareas</p>}
         {searchedTodos.map(todo => (
           <TodoItem
             key={todo.text}
